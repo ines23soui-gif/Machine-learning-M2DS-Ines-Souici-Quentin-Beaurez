@@ -6,14 +6,14 @@ Projet de machine learning, question B. Ines Souici et Quentin Beaurez.
 
 ## Reproduire l’analyse
 
-Utiliser Python 3.14.2. Placer le classeur `Mourey et al_NHESS_2021_128.xlsx` à côté de `Question_B_Couloir_du_Gouter_corrige.ipynb` et lancer les commandes depuis la racine du dépôt.
+Utiliser Python 3.14.2. Placer le classeur `Mourey et al_NHESS_2021_128.xlsx` à côté de `Question_B_Couloir_du_Gouter.ipynb` et lancer les commandes depuis la racine du dépôt.
 
 **Windows (PowerShell)**
 
 ```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute Question_B_Couloir_du_Gouter_corrige.ipynb --output Question_B_execute.ipynb --ExecutePreprocessor.timeout=300
+.\.venv\Scripts\python.exe -m nbconvert --to notebook --execute Question_B_Couloir_du_Gouter.ipynb --output Question_B_execute.ipynb --ExecutePreprocessor.timeout=300
 ```
 
 **Linux et macOS**
@@ -21,7 +21,7 @@ py -3.14 -m venv .venv
 ```bash
 python3.14 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m nbconvert --to notebook --execute Question_B_Couloir_du_Gouter_corrige.ipynb --output Question_B_execute.ipynb --ExecutePreprocessor.timeout=300
+.venv/bin/python -m nbconvert --to notebook --execute Question_B_Couloir_du_Gouter.ipynb --output Question_B_execute.ipynb --ExecutePreprocessor.timeout=300
 ```
 
 Le notebook contient le code de lecture du classeur, de mise en forme et d’analyse. Les sorties enregistrées donnent une précision moyenne de **0,366 en validation** et de **0,411 au test** pour le modèle retenu à **51 voisins**. L’environnement fourni dans `requirements.txt` a été testé sous Linux avec Python 3.14.2. Il obtient **0,377 en validation** et **0,406 au test** pour le même modèle. Les égalités de distance entre voisins peuvent expliquer ces petits écarts entre exécutions. Pour retrouver les versions de l’exécution initiale, lancer `%pip show numpy scipy pandas openpyxl matplotlib scikit-learn ipython ipykernel` dans le noyau qui l’a produite.
