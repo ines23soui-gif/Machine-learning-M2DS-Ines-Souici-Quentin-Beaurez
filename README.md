@@ -2,7 +2,7 @@
 
 Projet de machine learning, question B. Ines Souici et Quentin Beaurez.
 
-À la fin de l’heure $t$, le notebook prévoit si **au moins trois éboulements** seront détectés à l’heure $t+1$. La cible vaut 1 lorsque ce seuil est atteint, et 0 sinon. Le découpage est chronologique. Les références de classe majoritaire et de probabilité par heure sont comparées au Bayes naïf gaussien (TP 1), aux $k$ plus proches voisins (TP 2) et à l’arbre de décision (TP 3).
+À la fin de l’heure $t$, le notebook prévoit si **au moins trois éboulements** seront détectés à l’heure $t+1$. La cible vaut 1 lorsque ce seuil est atteint, et 0 sinon. Le découpage est chronologique. Les références de classe majoritaire et de probabilité par heure sont comparées au Bayes naïf gaussien, aux $k$ plus proches voisins et à l’arbre de décision.
 
 ## Reproduire l’analyse
 
@@ -23,8 +23,6 @@ python3.14 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m nbconvert --to notebook --execute Question_B_Couloir_du_Gouter.ipynb --output Question_B_execute.ipynb --ExecutePreprocessor.timeout=300
 ```
-
-Le notebook contient le code de lecture du classeur, de mise en forme et d’analyse. Les sorties enregistrées donnent une précision moyenne de **0,366 en validation** et de **0,411 au test** pour le modèle retenu à **51 voisins**. L’environnement fourni dans `requirements.txt` a été testé sous Linux avec Python 3.14.2. Il obtient **0,377 en validation** et **0,406 au test** pour le même modèle. Les égalités de distance entre voisins peuvent expliquer ces petits écarts entre exécutions. Pour retrouver les versions de l’exécution initiale, lancer `%pip show numpy scipy pandas openpyxl matplotlib scikit-learn ipython ipykernel` dans le noyau qui l’a produite.
 
 ## Sources et licences
 
